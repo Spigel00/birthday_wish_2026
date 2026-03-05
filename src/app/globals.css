@@ -28,3 +28,13 @@ body {
 * {
   box-sizing: border-box;
 }
+
+/* Hide HTMLFlipBook controls */
+.--number-page,
+.rf-controls,
+.rf-number-page,
+.pageflip-number-page,
+div[class*="number-page"],
+div[class*="controls"] {
+  display: none !important;
+}

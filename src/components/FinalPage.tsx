@@ -5,10 +5,11 @@ import { motion } from 'framer-motion';
 
 interface FinalPageProps {
   pageNumber?: number;
+  backgroundImagePath?: string;
 }
 
 const FinalPage = forwardRef<HTMLDivElement, FinalPageProps>(
-  ({ pageNumber }, ref) => {
+  ({ pageNumber, backgroundImagePath }, ref) => {
     // Animation variants for particles
     const particleVariants = {
       animate: (i: number) => ({
@@ -31,7 +32,9 @@ const FinalPage = forwardRef<HTMLDivElement, FinalPageProps>(
         ref={ref}
         className="relative w-full h-full p-12 flex flex-col overflow-hidden"
         style={{
-          background: '#FFFDF8',
+          background: backgroundImagePath
+            ? `linear-gradient(rgba(255, 253, 248, 0.7), rgba(255, 253, 248, 0.7)), url('${backgroundImagePath}') center / cover no-repeat`
+            : '#FFFDF8',
           boxShadow: `
             inset 0 0 40px rgba(231, 182, 199, 0.1),
             inset 2px 2px 10px rgba(0, 0, 0, 0.05),
@@ -45,6 +48,7 @@ const FinalPage = forwardRef<HTMLDivElement, FinalPageProps>(
           className="absolute inset-0 pointer-events-none opacity-20 rounded"
           style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='paperTexture'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23paperTexture)' opacity='0.15'/%3E%3C/svg%3E")`,
+            opacity: backgroundImagePath ? 0.08 : undefined,
           }}
         />
 
@@ -120,7 +124,7 @@ const FinalPage = forwardRef<HTMLDivElement, FinalPageProps>(
                 ease: 'easeOut',
               }}
             >
-              Happy Birthday
+              பிறந்தநாள் வாழ்த்துக்கள்
             </motion.h2>
 
             <motion.div
